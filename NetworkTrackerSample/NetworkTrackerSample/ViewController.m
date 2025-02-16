@@ -50,11 +50,11 @@
 
 - (void)loadNSURLSession
 {
-    NSURLSessionConfiguration *config = [NSURLSessionConfiguration defaultSessionConfiguration];
+//    NSURLSessionConfiguration *config = [NSURLSessionConfiguration defaultSessionConfiguration];
 //    SEL selector = NSSelectorFromString(@"set_collectsTimingData:");
 //    [config performSelector:selector withObject:@(YES)];
     
-    NSURLSession *session = [NSURLSession sessionWithConfiguration:config delegate:self delegateQueue:[NSOperationQueue mainQueue]];
+//    NSURLSession *session = [NSURLSession sessionWithConfiguration:config delegate:self delegateQueue:[NSOperationQueue mainQueue]];
     
     for (NSString *url in self.urls) {
         NSMutableURLRequest *request = [[NSMutableURLRequest alloc] initWithURL:[NSURL URLWithString:url]];
@@ -82,6 +82,8 @@
 //    id timingData = [connection performSelector:selector];
     NSLog(@"");
 }
+
+#pragma mark - UITableView DataSource & Delegate
 
 - (NSInteger)numberOfSectionsInTableView:(UITableView *)tableView
 {
@@ -118,10 +120,10 @@
     return nil;
 }
 
-
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath
 {
-    [tableView deselectRowAtIndexPath:tableView animated:indexPath];
+    [tableView deselectRowAtIndexPath:indexPath animated:NO];
+    
     if (indexPath.section == 0) {
         NTChartViewController *chart = [[NTChartViewController alloc] init];
         [self.navigationController pushViewController:chart animated:YES];
@@ -143,6 +145,8 @@
     }
 }
 
+#pragma mark - WebView Delegate
+
 - (void)webViewDidStartLoad:(UIWebView *)webView
 {
     self.navigationItem.title = @"uiwebview loading";
@@ -153,7 +157,6 @@
 {
     self.navigationItem.title = @"uiwebview finish";
 }
-
 
 - (void)webView:(WKWebView *)webView didCommitNavigation:(WKNavigation *)navigation
 {
@@ -167,11 +170,14 @@
     
 }
 
+#pragma mark - NSURLSession Delegate
 
 - (void)URLSession:(NSURLSession *)session task:(NSURLSessionTask *)task didFinishCollectingMetrics:(NSURLSessionTaskMetrics *)metrics
 {
     NSLog(@"");
 }
+
+#pragma mark - NSURLConnection Delegate
 
 - (void)connection:(NSURLConnection *)connection didFailWithError:(NSError *)error
 {
@@ -203,8 +209,5 @@
         NSLog(@"接受数据中。。。。。%@",response);
     });
 }
-
-
-
 
 @end

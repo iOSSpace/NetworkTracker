@@ -41,8 +41,7 @@
 }
 
 
-- (void)trackSessionMetrics:(NSURLSessionTaskMetrics *)metrics
-API_AVAILABLE(ios(10.0)){
+- (void)trackSessionMetrics:(NSURLSessionTaskMetrics *)metrics API_AVAILABLE(ios(10.0)) {
     dispatch_async(self.workQueue, ^{
         for (NSURLSessionTaskTransactionMetrics *transMetric in metrics.transactionMetrics) {
             //TODO: metrics 还有startDate、duration、redirectCount参数，可以识别为同一个request的redirect
@@ -54,16 +53,14 @@ API_AVAILABLE(ios(10.0)){
     });
 }
 
-- (void)trackTimingData:(NSDictionary *)timingData request:(NSURLRequest *)request
-{
+- (void)trackTimingData:(NSDictionary *)timingData request:(NSURLRequest *)request {
     dispatch_async(self.workQueue, ^{
         NTHTTPModel *model = [[NTHTTPModel alloc] initWithTimingData:timingData request:request];
         [self.httpModels addObject:model];
     });
 }
 
-- (void)trackWebViewTimingStr:(NSString *)timingStr request:(NSURLRequest *)request
-{
+- (void)trackWebViewTimingStr:(NSString *)timingStr request:(NSURLRequest *)request {
     dispatch_async(self.workQueue, ^{
         if (request && !request.URL.isFileURL) {
             NTWebModel *model = [[NTWebModel alloc] initWithJsonStr:timingStr request:request];
@@ -72,10 +69,8 @@ API_AVAILABLE(ios(10.0)){
     });
 }
 
-- (void)trackEvent:(NTEventBase *)baseEvent
-{
+- (void)trackEvent:(NTEventBase *)baseEvent {
     dispatch_async(self.workQueue, ^{
-
         if ([baseEvent isKindOfClass:[NTDNSEvent class]]) {
             [self trackDNSEvent:(NTDNSEvent *)baseEvent];
             return;
@@ -104,12 +99,10 @@ API_AVAILABLE(ios(10.0)){
             [self.currentTcpPairs setObject:model forKey:event.host];
         }
         [model updateWithEvent:event];
-        
     });
 }
 
-- (void)trackDNSEvent:(NTDNSEvent *)event
-{
+- (void)trackDNSEvent:(NTDNSEvent *)event {
     for (NSString *result in event.results) {
         [self.dnsPairs setObject:event.url forKey:result]; //save ip address as key，domain name as value
     }

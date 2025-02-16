@@ -17,7 +17,7 @@ CFSocketError (*origin_CFSocketSendData)(CFSocketRef s, CFDataRef address, CFDat
 
 + (void)load
 {
-    rcd_rebind_symbols((struct rcd_rebinding[2]){
+    rebind_symbols((struct rebinding[2]){
         {
             "CFSocketConnectToAddress",
             objc_CFSocketConnectToAddress,

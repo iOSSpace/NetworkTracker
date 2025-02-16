@@ -31,7 +31,7 @@ ssize_t (*origin_recvfrom)(int, void *, size_t, int, struct sockaddr *,socklen_t
 
 + (void)load
 {
-    rcd_rebind_symbols((struct rcd_rebinding[11]){
+    rebind_symbols((struct rebinding[11]){
         {
             "accept",
             objc_accept,

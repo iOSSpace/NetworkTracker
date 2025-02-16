@@ -26,7 +26,7 @@ int32_t (*origin_getaddrinfo_async_start)(mach_port_t *p, ...);
 
 + (void)load
 {
-    rcd_rebind_symbols((struct rcd_rebinding[6]){
+    rebind_symbols((struct rebinding[6]){
         {
             "getaddrinfo",
             objc_getaddrinfo,

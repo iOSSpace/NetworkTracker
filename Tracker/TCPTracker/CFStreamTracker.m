@@ -33,7 +33,7 @@ CFIndex (*origin_CFWriteStreamWrite)(CFWriteStreamRef stream, const UInt8 *buffe
 
 + (void)load
 {
-    rcd_rebind_symbols((struct rcd_rebinding[6]){
+    rebind_symbols((struct rebinding[6]){
         {
             "CFReadStreamRead",
             objc_CFReadStreamRead,
