@@ -46,26 +46,32 @@
     tableView.dataSource = self;
     
     [self loadNSURLSession];
+    
+//    [self loadNSURLConnection];
 }
 
-- (void)loadNSURLSession
-{
-//    NSURLSessionConfiguration *config = [NSURLSessionConfiguration defaultSessionConfiguration];
+- (void)loadNSURLSession {
+    NSURLSessionConfiguration *config = [NSURLSessionConfiguration defaultSessionConfiguration];
 //    SEL selector = NSSelectorFromString(@"set_collectsTimingData:");
 //    [config performSelector:selector withObject:@(YES)];
-    
-//    NSURLSession *session = [NSURLSession sessionWithConfiguration:config delegate:self delegateQueue:[NSOperationQueue mainQueue]];
+    NSURLSession *session = [NSURLSession sessionWithConfiguration:config delegate:self delegateQueue:[NSOperationQueue mainQueue]];
     
     for (NSString *url in self.urls) {
         NSMutableURLRequest *request = [[NSMutableURLRequest alloc] initWithURL:[NSURL URLWithString:url]];
-        // Do any additional setup after loading the view, typically from a nib
-//        NSURLSessionTask *task = [session dataTaskWithRequest:request];
-//        [task resume];
+        NSURLSessionTask *task = [session dataTaskWithRequest:request];
+        [task resume];
+       
+        NSLog(@"");
+    }
+}
 
+- (void)loadNSURLConnection {
+    for (NSString *url in self.urls) {
+        NSMutableURLRequest *request = [[NSMutableURLRequest alloc] initWithURL:[NSURL URLWithString:url]];
         NSURLConnection *conn = [[NSURLConnection alloc] initWithRequest:request delegate:self];
         [conn start];
 
-//        NSLog(@"");
+        NSLog(@"");
     }
 }
 
